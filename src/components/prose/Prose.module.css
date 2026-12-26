@@ -1,0 +1,8 @@
+.gap {
+    display: inline-block;
+    width: 3em;
+    height: 0.95em;
+    border: 0.12em dashed currentColor;
+    vertical-align: -0.05em;
+    opacity: 0.6;
+}

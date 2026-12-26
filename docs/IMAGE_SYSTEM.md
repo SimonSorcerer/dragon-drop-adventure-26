@@ -1,5 +1,7 @@
 # Image System — Three-State Location Toggle
 
+> **On hold.** Describes an earlier plan. See `CLAUDE.md` for the current one.
+
 Each location in the game can display up to three image states. The player can toggle between them via a small camera icon in the image panel. This is a core feature of the remake's identity.
 
 ---

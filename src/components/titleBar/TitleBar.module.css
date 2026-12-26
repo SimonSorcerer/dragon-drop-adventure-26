@@ -1,0 +1,10 @@
+.bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    margin: 0 calc(-1 * var(--gutter)) 1.2em;
+    padding: 0.6em var(--gutter) 0.45em;
+    background: var(--bar);
+    color: var(--bar-text);
+    line-height: 1.2;
+}

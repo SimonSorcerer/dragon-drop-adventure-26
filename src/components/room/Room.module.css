@@ -1,0 +1,9 @@
+.room {
+    animation: appear 0.4s steps(4);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}

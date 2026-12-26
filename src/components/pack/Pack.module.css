@@ -1,0 +1,23 @@
+.pack {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em;
+    min-height: 3.6em;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0.8em var(--gutter);
+    border-top: 4px solid var(--ink);
+    background: var(--background);
+}
+
+.over {
+    background: var(--ink);
+    color: var(--background);
+}
+
+.empty {
+    opacity: 0.6;
+}

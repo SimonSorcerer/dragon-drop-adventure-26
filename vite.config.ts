@@ -16,7 +16,7 @@ export default defineConfig({
             '@assets': '/src/assets',
             '@components': '/src/components',
             '@utils': '/src/utils',
-            '@t': '/src/types',
+            '@type': '/src/types',
         },
     },
 });

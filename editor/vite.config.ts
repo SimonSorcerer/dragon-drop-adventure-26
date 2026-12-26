@@ -7,7 +7,7 @@ export default defineConfig({
     server: { port: 5174 },
     resolve: {
         alias: {
-            '@type': path.resolve(__dirname, '../src/types'),
+            '@type': path.resolve(__dirname, 'src/types'),
         },
     },
 });

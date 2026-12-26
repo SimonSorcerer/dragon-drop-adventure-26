@@ -1,0 +1,10 @@
+.screen {
+    --gutter: 1.2em;
+
+    display: flex;
+    flex-direction: column;
+    max-width: 36em;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}

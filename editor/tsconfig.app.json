@@ -16,8 +16,8 @@
         "noUnusedParameters": true,
         "noFallthroughCasesInSwitch": true,
         "paths": {
-            "@type/*": ["../src/types/*"]
+            "@type/*": ["./src/types/*"]
         }
     },
-    "include": ["src", "../src/types"]
+    "include": ["src"]
 }

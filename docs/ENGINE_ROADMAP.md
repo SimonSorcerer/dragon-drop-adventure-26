@@ -1,5 +1,7 @@
 # Engine Roadmap
 
+> **On hold.** Describes an earlier plan. See `CLAUDE.md` for the current one.
+
 Phased plan for the Dragon Drop Adventure engine and the Ramonovo Kouzlo remake built on top of it. Claude Code should use this to understand what is in scope for the current phase and what to defer.
 
 ---

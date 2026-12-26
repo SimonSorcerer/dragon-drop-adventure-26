@@ -1,0 +1,53 @@
+.button {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: help;
+}
+
+.button:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: 4px;
+}
+
+.portable {
+    cursor: grab;
+    touch-action: none;
+}
+
+.tile {
+    display: inline-block;
+    padding: 0.32em 0.3em 0.2em;
+    background: var(--tile, var(--thing));
+    color: var(--tile-text, #000);
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.portableTile {
+    background: var(--tile, var(--portable));
+}
+
+.portable:hover .tile {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 0 rgb(0 0 0 / 35%);
+}
+
+.over .tile {
+    background: var(--ink);
+    color: var(--background);
+    transform: scale(1.12);
+}
+
+/* A lifted word leaves a gap in the sentence. */
+.lifted .tile {
+    background: none;
+    color: transparent;
+    outline: 4px dashed var(--ink);
+    outline-offset: -4px;
+    transform: none;
+    box-shadow: none;
+}
