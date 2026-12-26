@@ -2,6 +2,8 @@
 
 A short text adventure where you **drag and drop the words themselves**.
 
+**[Play it in your browser](https://dragon-drop-adventure.vercel.app)**
+
 ![The village square, with its missing words restored](docs/screenshot.png)
 
 A dragon has been stealing words from a small village, and the village has been going grey without them. Nothing is warm. Nobody can haggle. You are a travelling merchant with a good coat and too much pepper, and you would like your word back.
