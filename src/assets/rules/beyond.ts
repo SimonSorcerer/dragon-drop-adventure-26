@@ -74,6 +74,12 @@ export const beyondRules: Rule[] = [
         say: 'Its shoulders come down a little. It still does not turn round.',
     },
     {
+        use: 'golden',
+        on: 'child',
+        when: (v) => v.is('golden_home'),
+        say: 'Their eyes light up first. The rest of them follows.',
+    },
+    {
         use: 'open',
         on: 'child',
         say: 'They tell you everything they had for breakfast.',

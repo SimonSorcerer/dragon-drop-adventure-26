@@ -27,6 +27,12 @@ export const pubRules: Rule[] = [
         say: 'The scratches shine. You can almost make out the first letter. It might be a G.',
     },
     {
+        use: 'golden',
+        on: 'innkeeper',
+        when: (v) => v.is('golden_home'),
+        say: 'He shines like a trophy. He checks himself in the back of a spoon and stands up a little straighter.',
+    },
+    {
         use: 'open',
         on: 'innkeeper',
         when: (v) => v.is('open_home'),
