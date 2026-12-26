@@ -5,9 +5,14 @@
     line-height: 1.6;
 }
 
-.start {
-    align-self: flex-start;
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
     margin: 1.6em 0;
+}
+
+.button {
     padding: 0.7em 0.8em 0.55em;
     border: 0;
     background: var(--ink);
@@ -17,7 +22,7 @@
     cursor: pointer;
 }
 
-.start:hover {
+.button:hover {
     background: #fff;
     color: #000;
 }

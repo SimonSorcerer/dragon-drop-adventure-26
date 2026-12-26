@@ -2,9 +2,10 @@
     /* Room for a typical answer, so the page doesn't jump. */
     min-height: 4.8em;
     margin-top: auto;
-    scroll-margin-bottom: 3.6em;
+    scroll-margin-bottom: 6.5em;
     padding: 1em 0;
     line-height: 1.6;
+    white-space: pre-line;
 }
 
 .text {

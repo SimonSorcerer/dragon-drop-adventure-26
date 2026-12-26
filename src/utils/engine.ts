@@ -1,4 +1,4 @@
-import type { Game, GameState, Lines, View } from '@type/Game';
+import type { Game, GameState, Lines, Rule, Text, View } from '@type/Game';
 
 export function createState(game: Game): GameState {
     return {
@@ -18,16 +18,21 @@ export function viewOf(state: GameState): View {
     };
 }
 
-export function roomText(game: Game, state: GameState): string {
-    const { text } = game.rooms[state.roomId];
-    return typeof text === 'string' ? text : text(viewOf(state));
+function resolve(text: Text, view: View): string {
+    return typeof text === 'string' ? text : text(view);
 }
 
-function withFlags(state: GameState, flags: string[] = []): GameState['flags'] {
-    return {
-        ...state.flags,
-        ...Object.fromEntries(flags.map((flag) => [flag, true as const])),
-    };
+export function roomText(game: Game, state: GameState): string {
+    return resolve(game.rooms[state.roomId].text, viewOf(state));
+}
+
+function withFlags(
+    state: GameState,
+    set: string[] = [],
+    unset: string[] = [],
+): GameState['flags'] {
+    const kept = Object.keys(state.flags).filter((flag) => !unset.includes(flag));
+    return Object.fromEntries([...kept, ...set].map((flag) => [flag, true as const]));
 }
 
 function say(state: GameState, text: string, shake = false): GameState {
@@ -57,6 +62,11 @@ export function take(game: Game, state: GameState, thingId: string): GameState {
     );
 }
 
+function packAfter(pack: string[], { lose, gain }: Rule): string[] {
+    const kept = pack.filter((id) => !lose?.includes(id));
+    return gain && !kept.includes(gain) ? [...kept, gain] : kept;
+}
+
 export function combine(game: Game, state: GameState, thingId: string, targetId: string): GameState {
     const view = viewOf(state);
     const rule = game.rules.find(
@@ -64,13 +74,14 @@ export function combine(game: Game, state: GameState, thingId: string, targetId:
     );
     if (!rule) return sayNext(state, game.fallback(thingId, targetId, view));
 
+    const set = typeof rule.set === 'function' ? rule.set(view) : rule.set;
     return say(
         {
             ...state,
-            flags: withFlags(state, rule.set),
-            pack: state.pack.filter((id) => !rule.lose?.includes(id)),
+            flags: withFlags(state, set, rule.unset),
+            pack: packAfter(state.pack, rule),
         },
-        rule.say,
+        resolve(rule.say, view),
         rule.shake,
     );
 }

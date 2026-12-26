@@ -31,7 +31,7 @@ src/
   utils/useWordDrag.ts   drag sensors and drop handling
   utils/usePalette.ts    publishes the game's palette as CSS variables
   components/            Intro, Game, TitleBar, Room, Message, Pack, Prose, Word
-  assets/                the game: game.ts, things, rules, fallback, palette, rooms/
+  assets/                the game: game.ts, things/, rules/, rooms/, hollows (last puzzle), song, fallback, palette
 ```
 
 ## Writing content
@@ -44,12 +44,14 @@ Room text is a string or a function of `View` (`is(flag)`, `has(thingId)`, `visi
 | `{go:pub\|BACK DOOR}` | exit |
 | `{=warm}` | restored word, highlighted only |
 | `____` | missing word |
+| `{restart\|PLAY AGAIN}` | starts over |
 
 - A **thing** has a `name` and `look` text. An array of lines is shown one per tap. `portable` things can be dragged.
 - A **rule** is "use A on B, when this holds, say this, set or lose that". First match wins; without a match `fallback` answers. Rules are not symmetric.
+- A rule that brings a stolen word home needs `gain`, or a word used straight from the ground is lost.
 - A thing leaves a room when the room's text stops mentioning it, so check `has()` or a flag there.
 - Keep a room to about 50 words, because the type is large.
-- `src/assets/game.test.ts` plays the game using only visible words. Extend it with every new puzzle.
+- `src/assets/game.test.ts` plays the game, and also explores every reachable state to prove there are no dead ends or unused things. Keep flags few, because each one multiplies the states.
 
 ---
 
@@ -66,6 +68,10 @@ Room text is a string or a function of `View` (`is(flag)`, `has(thingId)`, `visi
 - Components stay under 100 lines; logic goes to a co-located `use<Component>` hook or `src/utils/`
 - Extract logic or UI that appears twice
 - Ids use `snake_case`
+
+## Saves
+
+Progress is saved in localStorage by `useGameStore`. Raise `version` there when a content change would break old saves, such as renaming a thing, room or flag.
 
 ## On hold
 

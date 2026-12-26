@@ -33,7 +33,8 @@ export interface Thing {
 
 /**
  * Text markup: {thing} an interactive word, {go:room|LABEL} an exit,
- * {=thing} a restored word (plain highlight), ____ a missing word.
+ * {=thing} a restored word (plain highlight), ____ a missing word,
+ * {restart|LABEL} starts the game over.
  */
 export type Text = string | ((view: View) => string);
 
@@ -46,9 +47,12 @@ export interface Rule {
     use: string;
     on: string;
     when?: (view: View) => boolean;
-    say: string;
-    set?: string[];
+    say: Text;
+    set?: string[] | ((view: View) => string[]);
+    unset?: string[];
     lose?: string[];
+    /** Ends up in the pack, even if it was used straight from the room. */
+    gain?: string;
     shake?: boolean;
 }
 
@@ -66,6 +70,8 @@ export interface Game {
     title: string;
     intro: string[];
     startLabel: string;
+    /** Shown instead of the intro when there is a saved game. */
+    resume: { text: string; continueLabel: string; restartLabel: string };
     hint: string;
     startRoom: string;
     /** Flags that count as progress in the title bar. */

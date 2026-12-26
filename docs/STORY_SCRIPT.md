@@ -1,5 +1,7 @@
 # Dragon Drop Adventure: Story Script (draft 1)
 
+> **The game is built.** The exact wording now lives in `src/assets/`, shortened to fit the large type. Differences from this draft: the ending is walked through room by room, and the player puts PEPPER back on the sign.
+
 Target length: about 15 minutes. 7 locations, 5 words, 1 dragon.
 
 **Contains the full solution and the twist.**

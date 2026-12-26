@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
+# Dragon Drop Adventure
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A short text adventure where you **drag and drop the words themselves**.
 
-Currently, two official plugins are available:
+![The village square, with its missing words restored](docs/screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A dragon has been stealing words from a small village, and the village has been going grey without them. Nothing is warm. Nobody can haggle. You are a travelling merchant with a good coat and too much pepper, and you would like your word back.
 
-## React Compiler
+About 15 minutes, no typing, works with a mouse, a finger or a keyboard. Your progress is saved in the browser.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## How to play
 
-Note: This will impact Vite dev & build performances.
+- **Tap** a highlighted word to look, talk or walk.
+- **Drag** a light-coloured word onto another word to use it, or into your pack to keep it.
+- With a keyboard: Tab to a word, Enter to look, Space to pick up and drop, arrow keys to move.
 
-## Expanding the ESLint configuration
+You can't get stuck, so try things.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run it
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run build` puts a static site in `dist/`, which can be hosted anywhere.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## How it works
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+React, TypeScript, Vite, [dnd kit](https://dndkit.com) and [zustand](https://zustand.docs.pmnd.rs). The engine knows nothing about dragons: the whole game is content in `src/assets/`, so you can replace that folder with a game of your own.
+
+A room is text that depends on what has happened:
+
+```ts
+export const lane: Room = {
+    name: 'Lane',
+    text: (v) =>
+        v.is('lane_lit')
+            ? 'The lane is {=golden} from end to end. Ahead is the {go:tower|BELL TOWER}.'
+            : 'The {darkness} begins just past the end of your nose.',
+};
 ```
+
+A rule says what happens when one word lands on another:
+
+```ts
+{
+    use: 'golden',
+    on: 'darkness',
+    say: "The dark goes up like a blind. There was nothing in it. There usually isn't.",
+    set: ['lane_lit'],
+}
+```
+
+| Markup | Meaning |
+| --- | --- |
+| `{darkness}` | a word you can interact with |
+| `{go:tower\|BELL TOWER}` | a way out |
+| `{=golden}` | a restored word |
+| `____` | a missing word |
+
+`npx vitest run` tries every possible move in every possible situation, and fails if any of them leads to a dead end or to broken text.
+
+The full story, **with every solution**, is in [`docs/STORY_SCRIPT.md`](docs/STORY_SCRIPT.md).

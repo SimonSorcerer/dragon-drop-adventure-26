@@ -12,6 +12,9 @@ import { useGameStore } from './useGameStore';
 
 export const PACK_ID = 'pack';
 
+// Only near the very edge, so the page stays still while dragging out of the pack.
+const autoScroll = { threshold: { x: 0, y: 0.08 } };
+
 const collisionDetection: CollisionDetection = (args) => {
     const underPointer = pointerWithin(args);
     return underPointer.length > 0 ? underPointer : rectIntersection(args);
@@ -39,5 +42,5 @@ export function useWordDrag() {
         }
     };
 
-    return { sensors, collisionDetection, onDragEnd };
+    return { sensors, autoScroll, collisionDetection, onDragEnd };
 }

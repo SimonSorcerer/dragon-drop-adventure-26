@@ -3,6 +3,7 @@ export type TextPart =
     | { type: 'gap' }
     | { type: 'thing'; id: string }
     | { type: 'restored'; id: string }
+    | { type: 'restart'; label: string }
     | { type: 'exit'; roomId: string; label: string };
 
 export function parseText(text: string): TextPart[] {
@@ -15,6 +16,9 @@ export function parseText(text: string): TextPart[] {
 
             const body = token.slice(1, -1);
             if (body.startsWith('=')) return { type: 'restored', id: body.slice(1) };
+            if (body.startsWith('restart|')) {
+                return { type: 'restart', label: body.slice('restart|'.length) };
+            }
             if (body.startsWith('go:')) {
                 const [roomId, label] = body.slice('go:'.length).split('|');
                 return { type: 'exit', roomId, label };

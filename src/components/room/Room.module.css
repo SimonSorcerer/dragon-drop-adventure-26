@@ -1,4 +1,5 @@
 .room {
+    white-space: pre-line;
     animation: appear 0.4s steps(4);
 }
 
