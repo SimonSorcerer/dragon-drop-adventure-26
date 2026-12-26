@@ -29,7 +29,7 @@ npm run dev
 
 ## How it works
 
-React, TypeScript, Vite, [dnd kit](https://dndkit.com) and [zustand](https://zustand.docs.pmnd.rs). The engine knows nothing about dragons: the whole game is content in `src/assets/`, so you can replace that folder with a game of your own.
+React, TypeScript, Vite, [dnd kit](https://dndkit.com) and [zustand](https://zustand.docs.pmnd.rs). The engine knows nothing about dragons: the whole game is content in `src/assets/`.
 
 A room is text that depends on what has happened:
 
@@ -67,4 +67,6 @@ The full story, **with every solution**, is in [`docs/STORY_SCRIPT.md`](docs/STO
 
 ## Licence
 
-[MIT](LICENSE). The font, [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), has its own licence, the SIL Open Font License 1.1.
+© 2026 Matej Janacek, [all rights reserved](LICENSE). You're welcome to play the game and read the code, but please ask before reusing any of it.
+
+The font, [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), has its own licence, the SIL Open Font License 1.1.
