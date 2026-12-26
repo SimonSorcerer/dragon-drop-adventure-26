@@ -64,3 +64,7 @@ A rule says what happens when one word lands on another:
 `npx vitest run` tries every possible move in every possible situation, and fails if any of them leads to a dead end or to broken text.
 
 The full story, **with every solution**, is in [`docs/STORY_SCRIPT.md`](docs/STORY_SCRIPT.md).
+
+## Licence
+
+[MIT](LICENSE). The font, [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P), has its own licence, the SIL Open Font License 1.1.
