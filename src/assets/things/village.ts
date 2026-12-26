@@ -19,7 +19,7 @@ export const village: Record<string, Thing> = {
     },
     snowdrift: {
         name: 'SNOWDRIFT',
-        look: 'As tall as you are, and better dressed.',
+        look: 'As tall as you are, and in no hurry to leave.',
     },
     hearth: {
         name: 'HEARTH',
