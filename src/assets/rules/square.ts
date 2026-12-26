@@ -51,6 +51,12 @@ export const squareRules: Rule[] = [
         say: "She didn't need it. Nobody within a mile needed her to have it.",
     },
     {
+        use: 'golden',
+        on: 'baker',
+        when: (v) => v.is('golden_home'),
+        say: 'She looks like one of her own loaves, and takes it as a compliment.',
+    },
+    {
         use: 'open',
         on: 'baker',
         say: 'You have never met anyone less closed.',
