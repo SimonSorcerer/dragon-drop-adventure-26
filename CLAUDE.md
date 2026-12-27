@@ -73,8 +73,4 @@ Room text is a string or a function of `View` (`is(flag)`, `has(thingId)`, `visi
 
 Progress is saved in localStorage by `useGameStore`. Raise `version` there when a content change would break old saves, such as renaming a thing, room or flag.
 
-## On hold
-
-`editor/` is a separate app for the previous data format, with its own copy of those types. It still builds, but its output does not work with the current player. The Ramonovo Kouzlo remake, image system and roadmap docs in `docs/` describe earlier plans.
-
 @docs/STORY_SCRIPT.md
