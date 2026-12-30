@@ -20,16 +20,32 @@ You can't get stuck, so try things.
 
 ## Run it
 
+Needs Node 20.19+ or 22.12+.
+
 ```bash
 npm install
 npm run dev
 ```
 
-`npm run build` puts a static site in `dist/`, which can be hosted anywhere.
+| Command | What it does |
+| --- | --- |
+| `npm run build` | type-checks, then puts a static site in `dist/`, which can be hosted anywhere |
+| `npm run preview` | serves that build locally |
+| `npm run lint` | runs ESLint |
+| `npx vitest run` | runs the tests once |
+
+The live version is hosted on [Vercel](https://dragon-drop-adventure.vercel.app).
 
 ## How it works
 
 React, TypeScript, Vite, [dnd kit](https://dndkit.com) and [zustand](https://zustand.docs.pmnd.rs). The engine knows nothing about dragons: the whole game is content in `src/assets/`.
+
+| Folder | Contents |
+| --- | --- |
+| `src/assets/` | the game: rooms, things, rules, colours |
+| `src/types/` | the types that content is written against |
+| `src/utils/` | the engine, the markup parser, saving and dragging |
+| `src/components/` | the screen |
 
 A room is text that depends on what has happened:
 
@@ -61,7 +77,9 @@ A rule says what happens when one word lands on another:
 | `{=golden}` | a restored word |
 | `____` | a missing word |
 
-`npx vitest run` tries every possible move in every possible situation, and fails if any of them leads to a dead end or to broken text.
+The tests try every possible move in every possible situation, and fail if any of them leads to a dead end or to broken text.
+
+To tell another story, replace what is in `src/assets/`. [`Game.ts`](src/types/Game.ts) lists everything a game needs, and [`CLAUDE.md`](CLAUDE.md) has the writing guidelines.
 
 The full story, **with every solution**, is in [`docs/STORY_SCRIPT.md`](docs/STORY_SCRIPT.md).
 
